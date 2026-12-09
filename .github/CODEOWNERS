@@ -1,0 +1,7 @@
+# The right engineer is asked to review automatically when these files change.
+# SAMPLE: replace @neelayan7 with your engineering lead or team.
+/app/permissions/   @neelayan7
+/app/billing/       @neelayan7
+/app/db/            @neelayan7
+/.github/           @neelayan7
+/scripts/           @neelayan7

@@ -1,0 +1,38 @@
+name: risk-check
+# Every change sent for review gets a risk label.
+# LOW  -> can go in automatically once checks pass (needs "Allow auto-merge" in repo settings).
+# HIGH -> labelled needs-engineer-review; CODEOWNERS asks the engineer automatically.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  risk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Work out risk from the files touched
+        id: risk
+        run: |
+          git diff --name-only origin/${{ github.base_ref }}...HEAD > changed.txt
+          if python scripts/risk_check.py - < changed.txt > risk.txt; then echo "level=LOW" >> "$GITHUB_OUTPUT"; else echo "level=HIGH" >> "$GITHUB_OUTPUT"; fi
+          cat risk.txt
+      - name: Label and comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "${{ steps.risk.outputs.level }}" = "LOW" ]; then
+            gh label create low-risk --color 2ea44f --force
+            gh pr edit "$PR" --add-label low-risk
+            gh pr comment "$PR" --body-file risk.txt
+            gh pr merge "$PR" --auto --squash || echo "Auto-merge not enabled in repo settings"
+          else
+            gh label create needs-engineer-review --color d73a4a --force
+            gh pr edit "$PR" --add-label needs-engineer-review
+            gh pr comment "$PR" --body-file risk.txt
+          fi

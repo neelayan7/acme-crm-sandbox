@@ -1,0 +1,6 @@
+[
+  {"id": "D-101", "companyId": "C1", "team": "North", "owner": "Ananya", "name": "Sapta Logistics (sample)", "value": 180000},
+  {"id": "D-102", "companyId": "C1", "team": "South", "owner": "Rahul", "name": "Kavya Health (sample)", "value": 96000},
+  {"id": "D-103", "companyId": "C1", "team": "North", "owner": "Meera", "name": "Orbit Exports (sample)", "value": 240000},
+  {"id": "D-104", "companyId": "C1", "team": null, "owner": "Karthik", "name": "Tarang Fintech (sample)", "value": 60000}
+]
