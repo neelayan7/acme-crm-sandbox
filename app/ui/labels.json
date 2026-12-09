@@ -1,6 +1,6 @@
 {
   "deals_title": "Deals",
   "owner_filter": "Owner",
-  "team_filter": "Team",
+  "team_filter": "My team only",
   "empty_state": "No deals yet. Import a spreadsheet to get started."
 }
