@@ -1,17 +1,17 @@
-# Pitchwala sandbox (SAMPLE)
+# Acme CRM sandbox (SAMPLE)
 
 A tiny fake app used in the C-560 video to show how a Product Manager's change gets
-reviewed. Two branches are ready:
+reviewed. Acme CRM is a made-up company; every number here is sample data.
 
-| Branch | What changes | Risk |
-|---|---|---|
-| `change/team-filter-label` | The words "Team" → "My team only" on the deals page | LOW: goes in automatically |
-| `change/team-visibility-rule` | Reps see only their own team's deals | HIGH: goes to the engineer |
+| Pull request | What changes | Risk | What happened |
+|---|---|---|---|
+| #1 `change/team-filter-label` | The words "Team" → "My team only" on the deals page | LOW | Went in automatically |
+| #2 `change/team-visibility-rule` | Reps see only their own team's deals | HIGH | Waiting for the engineer |
 
 Try it locally:
 
 ```bash
-git diff --name-only main...change/team-filter-label | python scripts/risk_check.py -
+python scripts/risk_check.py app/ui/labels.json
 git diff --name-only main...change/team-visibility-rule | python scripts/risk_check.py -
 ```
 
