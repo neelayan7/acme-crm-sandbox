@@ -1,4 +1,4 @@
-# Pitchwala app (SAMPLE sandbox for a YouTube demo)
+# Acme CRM app (SAMPLE sandbox for a YouTube demo)
 
 Runs on fake data only: `app/data/sample_deals.json`. No backend, no logins.
 
